@@ -88,7 +88,7 @@ See [Time to stop a post](https://refract.social/docs/mcp#time-to-stop-a-post) a
 
 | Tool                    | What it does                                                                                                              | Level            |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| `list-workspaces`       | The workspaces this connection can reach, with their time zone and whether agent posts need approval                      | Any              |
+| `list-workspaces`       | The workspaces this connection can reach, with their time zone, whether agent posts need approval and their post language | Any              |
 | `list-accounts`         | A workspace's connected social accounts: id, platform, name, handle, health and TikTok's choices for who can view         | Any              |
 | `list-posts`            | A workspace's posts, filtered by status and a date range, newest first (at most 50), with any waiting approval            | Any              |
 | `get-post`              | One post: text, per-platform text, accounts, files, status, time, history, why an account failed and any waiting approval | Any              |
@@ -109,6 +109,10 @@ See [Time to stop a post](https://refract.social/docs/mcp#time-to-stop-a-post) a
 | `retry-post`            | Sends a failed post again to one account where it failed, fixing its files first when needed                              | Publish          |
 | `edit-published-post`   | Edits a post that already went out, on one of its accounts, where the network allows edits                                | Publish          |
 | `remove-published-post` | Removes a post that already went out from one of its accounts, where the network lets apps remove posts                   | Publish          |
+
+`list-workspaces` also gives each workspace's `postLanguage`: the language its posts are written in, chosen in Refract
+under **Settings › Voice and rules**, as a language tag such as `de` or `sr-Latn` (`null` when none is chosen). The app
+writes that workspace's posts in it, whatever language you chat in, unless you ask for another language for a post.
 
 Posts made through MCP have `"source": "mcp"` in the API and in `get-post` and `list-posts`. In Refract they show who
 connected the app, as **Created by** that person.
