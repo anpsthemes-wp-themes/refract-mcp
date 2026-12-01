@@ -20,7 +20,7 @@
     {
       "name": "list-workspaces",
       "title": "List Workspaces",
-      "description": "Lists the Refract workspaces this connection can use, with each one's time zone and permissions. Call it first: each workspace is a brand or client with its own accounts, its \"workspace\" value goes into the other tools, and \"postsNeedApproval\" says whether posts you send wait for a teammate.",
+      "description": "Lists the Refract workspaces this connection can use, with each one's time zone and permissions. Call it first: each workspace is a brand or client with its own accounts, its \"workspace\" value goes into the other tools, and \"postsNeedApproval\" says whether posts you send wait for a teammate. \"postLanguage\" is the language the workspace's posts are written in (a language tag such as \"de\" or \"sr-Latn\"): write its posts in it, whatever language you and the person talk in, unless they ask for another language for a post. When it is null, write each post in the language the person uses for it.",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -792,5 +792,5 @@
       }
     }
   ],
-  "version": "1.4.0"
+  "version": "1.5.0"
 }
